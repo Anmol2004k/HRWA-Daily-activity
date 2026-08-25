@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HRWA Daily Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+
+  <div id="loginPage">
+
+    <div class="login-box">
+
+      <h1> Pioneer Dashboard</h1>
+
+      <p>Employee Login</p>
+
+      <input
+        id="username"
+        type="text"
+        placeholder="Username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+      >
+
+      <button onclick="login()">
+        Login
+      </button>
+
+      <div id="loginError"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- DASHBOARD -->
+
+  <div id="dashboardPage" style="display:none;">
+
+    <header>
+
+      <div>
+        <h1> Pioneer Daily Dashboard HWRA</h1>
+        <p>Client Verification</p>
+      </div>
+
+      <div class="user-area">
+
+        <span id="loggedEmployee"></span>
+
+        <button onclick="logout()">
+          Logout
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main>
+
+      <div class="daily-report">
+
+        <div class="report-card">
+          <span>Total Clients</span>
+          <strong id="totalClients">0</strong>
+        </div>
+
+        <div class="report-card">
+          <span>Checked Today</span>
+          <strong id="checkedToday">0</strong>
+        </div>
+
+        <div class="report-card">
+          <span>Pending</span>
+          <strong id="pendingToday">0</strong>
+        </div>
+
+        <div class="report-card ok-card">
+          <span>🟢 OK</span>
+          <strong id="okToday">0</strong>
+        </div>
+
+        <div class="report-card notok-card">
+          <span>🔴 NOT OK</span>
+          <strong id="notOkToday">0</strong>
+        </div>
+
+      </div>
+
+
+     <div class="topbar">
+
+  <input
+    id="search"
+    type="text"
+    placeholder="Search company..."
+  >
+
+  <span id="count"></span>
+
+</div>
+
+
+<div id="loading">
+  Loading clients...
+</div>
+
+      <div id="clients"></div>
+
+    </main>
+
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
